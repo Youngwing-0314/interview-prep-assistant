@@ -10,19 +10,20 @@ topics ◀── problem_topics ──▶ problems ◀── attempts ──▶ 
 
 | Table | Main fields | Notes |
 |---|---|---|
-| `problems` | `id`, `title` (unique), `difficulty` (Easy / Medium / Hard), `leetcode_url` | Shared by all users. A user adds a problem the first time they log it. |
+| `problems` | `id`, `slug` (unique, e.g. `two-sum`), `title`, `difficulty` (Easy / Medium / Hard), `leetcode_url` | Shared by all users. A user adds a problem the first time they log it. |
 | `topics` | `id`, `name` (unique) | e.g. Array, Hash Table, Two Pointers |
 | `problem_topics` | `problem_id`, `topic_id` | Join table: a problem can have several topics, and a topic has many problems. |
 | `attempts` | `id`, `user_id`, `problem_id`, `solved` (true/false), `time_spent_min`, `stuck_on` (text), `attempted_at` (date) | One row each time a user works on a problem. |
 
 - Users are stored by Supabase Auth; `attempts.user_id` is the Supabase user id.
 - Weak-topic analysis: join `attempts` → `problem_topics` → `topics`, then compare solve rate and average time per topic.
+- Duplicate problems: when adding a problem, the user pastes its LeetCode URL and the app takes the slug from it (`https://leetcode.com/problems/two-sum/` → `two-sum`). If that slug already exists, the app reuses the existing problem and its topics instead of creating a new one, so "Two Sum" and "two sum" can't become two rows.
 
 ## Screens
 
 1. **Sign in / Sign up**: email and password, handled by Supabase Auth.
 2. **Dashboard**: progress chart, AI weak-topic report, and the recommended next problem.
-3. **Log a problem**: pick a problem (or add a new one with title, difficulty and topics), then enter solved, time spent, where I got stuck, and the date. Goes back to the dashboard after saving.
+3. **Log a problem**: pick a problem (or add a new one by pasting its LeetCode URL, then title, difficulty and topics), then enter solved, time spent, where I got stuck, and the date. Goes back to the dashboard after saving.
 4. **History**: past attempts sorted by date, filterable by topic.
 
 ## Auth flow
