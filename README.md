@@ -1,29 +1,30 @@
 # AI Interview Prep Assistant
 
-一个帮我准备技术面试的工具：记录 LeetCode 刷题，用 AI 找出薄弱题型、推荐下一题、模拟面试追问。
+A tool that helps me prepare for technical interviews: log LeetCode practice, and use AI to find weak topics, recommend the next problem, and ask mock-interview follow-up questions.
 
-## 功能
-- 记录刷题：题名、题型、难度、用时、卡在哪
-- AI 分析：找出薄弱题型，生成报告
-- 推荐下一题 + 进度图表
-- 模拟面试：AI 针对我的解法追问
+## Features
+- Practice log: problem name, topic, difficulty, time spent, where I got stuck
+- AI analysis: find weak topics and generate a report
+- Next-problem recommendations + progress charts
+- Mock interviews: AI asks follow-up questions about my solution
 
-## 技术栈（暂定，等 TRACKER-96 确认）
-- 后端：FastAPI + PostgreSQL
-- 前端：React
-- 登录：Supabase
-- CI：GitHub Actions
-- 部署：Render（后端）、Vercel（前端）
+## Tech stack
+- **Backend: FastAPI (Python)**: Python has the best AI/ML libraries, and FastAPI is lighter than Django while still giving automatic API docs and request validation.
+- **Database: PostgreSQL**: the data is relational (users → attempts → problems → topics) and I need queries like "accuracy per topic". SQLite is a single local file and doesn't suit a hosted, multi-user app.
+- **Frontend: React**: the most widely used frontend library, with good charting libraries for progress charts.
+- **Auth: Supabase**: handles sign-up, login, and password security so I don't write security-critical code myself; free tier.
+- **CI: GitHub Actions**: built into GitHub where the code already lives, and free for public repos.
+- **Deployment: Render (backend) + Vercel (frontend)**: free tiers and automatic deploys from GitHub, with much less setup than AWS.
 
-## 里程碑（约 12 周，两周一个 sprint）
-1. Foundations：定技术栈、设计文档、项目骨架
-2. Data & backend：CRUD、数据库表、单元测试
-3. AI integration：错题分析、薄弱点报告
-4. 推荐和进度图表
-5. 模拟面试：AI 追问
-6. 上线：部署、README、demo 视频
+## Milestones (~12 weeks, 2-week sprints)
+1. Foundations: tech stack, design doc, project skeleton
+2. Data & backend: CRUD, database tables, unit tests
+3. AI integration: mistake analysis, weak-topic report
+4. Recommendations and progress charts
+5. Mock interviews: AI follow-up questions
+6. Launch: deployment, README, demo video
 
-## 开发流程
-- 任务在 Tracker 上管理，epic 是 TRACKER-89
-- 分支名：TRACKER-<编号>-简短描述
-- 每个改动开 PR，由 mentor review 后合并
+## Development workflow
+- Tasks are tracked on Tracker under epic TRACKER-89
+- Branch names: TRACKER-<number>-short-description
+- Every change goes through a PR and is merged after mentor review
