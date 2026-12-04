@@ -9,11 +9,12 @@ A tool that helps me prepare for technical interviews: log LeetCode practice, an
 - Mock interviews: AI asks follow-up questions about my solution
 
 ## Tech stack
-- Backend: FastAPI + PostgreSQL
-- Frontend: React
-- Auth: Supabase
-- CI: GitHub Actions
-- Deployment: Render (backend), Vercel (frontend)
+- **Backend: FastAPI (Python)**: Python has the best AI/ML libraries, and FastAPI is lighter than Django while still giving automatic API docs and request validation.
+- **Database: PostgreSQL**: the data is relational (users → attempts → problems → topics) and I need queries like "accuracy per topic". SQLite is a single local file and doesn't suit a hosted, multi-user app.
+- **Frontend: React**: the most widely used frontend library, with good charting libraries for progress charts.
+- **Auth: Supabase**: handles sign-up, login, and password security so I don't write security-critical code myself; free tier.
+- **CI: GitHub Actions**: built into GitHub where the code already lives, and free for public repos.
+- **Deployment: Render (backend) + Vercel (frontend)**: free tiers and automatic deploys from GitHub, with much less setup than AWS.
 
 ## Milestones (~12 weeks, 2-week sprints)
 1. Foundations: tech stack, design doc, project skeleton
