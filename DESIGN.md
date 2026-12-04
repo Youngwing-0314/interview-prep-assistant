@@ -18,6 +18,7 @@ topics ◀── problem_topics ──▶ problems ◀── attempts ──▶ 
 - Users are stored by Supabase Auth; `attempts.user_id` is the Supabase user id.
 - Weak-topic analysis: join `attempts` → `problem_topics` → `topics`, then compare solve rate and average time per topic.
 - Duplicate problems: when adding a problem, the user pastes its LeetCode URL and the app takes the slug from it (`https://leetcode.com/problems/two-sum/` → `two-sum`). If that slug already exists, the app reuses the existing problem and its topics instead of creating a new one, so "Two Sum" and "two sum" can't become two rows.
+- Slug extraction: take the path segment right after `/problems/` and ignore the rest of the URL, so `.../problems/two-sum`, `.../problems/two-sum/description/` and `.../problems/two-sum?envType=study-plan` all become `two-sum`. The slug is lowercased, and a URL without `/problems/<slug>` is rejected with an error.
 
 ## Screens
 
